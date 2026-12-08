@@ -1,0 +1,22 @@
+PySCF closed-shell reference-state CCSD(T)
+Input file: spin_eom/inputs/ch_plus_2re.json
+Geometry (Bohr):
+  C  0.0000000000  0.0000000000  0.0000000000
+  H  0.0000000000  0.0000000000  4.2742600000
+Basis: 6-31g
+Charge: 1
+Reference: RHF, spin 0
+Point group: C2v
+Electrons: 6
+Retained spatial orbitals: 6
+Occupied spatial orbitals: 3
+Total spatial orbitals before freezing: 11
+Frozen virtual orbital indices (zero-based): [6, 7, 8, 9, 10]
+RHF converged: True
+CCSD converged: True
+RHF total energy: -37.726907678846 Eh
+CCSD correlation energy: -0.093472882624 Eh
+CCSD total energy: -37.820380561470 Eh
+(T) correction: -0.000048876441 Eh
+CCSD(T) total energy: -37.820429437911 Eh
+The (T) correction is for the reference state, not EOM excitation energies.

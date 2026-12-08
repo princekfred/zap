@@ -1,0 +1,12 @@
+{
+  "molecule": {
+    "atoms": [["B", [0.0, 0.0, 0.0]], ["H", [0.0, 0.0, 2.3289]]],
+    "unit": "Bohr",
+    "basis": "6-31g",
+    "charge": 0,
+    "symmetry": "C2v",
+    "active_nmo": 6
+  },
+  "nroots": 25,
+  "output_dir": "bh_results"
+}
