@@ -1,0 +1,16 @@
+CH+ 1.0 Rₑ EE-EOM-CCSD excitations
+
+Excitation energies in eV at R = 1.0 Rₑ = 2.13713 bohr.
+The CASCI values are read from the existing output; EE-EOM-CCSD values use the singlet, triplet, and spin-flip sectors.
+
+Geom.    State   CASCI (eV)   EE-EOM-CCSD (eV)   EOM roots
+-------- -----   ----------   ----------------   ---------
+1.0 Rₑ    ³Σ⁺         11.764             11.790   triplet 10 (A1)
+1.0 Rₑ    ¹Σ⁺          8.946              9.000   singlet 5 (A1)
+1.0 Rₑ    ⁵Σ⁻          9.070              9.078   spin-flip 4 (A2)
+1.0 Rₑ    ³Π           1.289              1.309   triplet 5 (B1), triplet 6 (B2)
+1.0 Rₑ    ¹Π           3.568              3.592   singlet 1 (B1), singlet 2 (B2)
+1.0 Rₑ    ¹Δ           7.691              7.702   singlet 3 (A1), singlet 4 (A1)
+1.0 Rₑ    ³Δ          14.144             14.143   triplet 11 (A1), triplet 12 (A2)
+
+RHF total energy: -37.881374540810 Eh. CCSD total energy: -37.917447548220 Eh.
