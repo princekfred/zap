@@ -42,6 +42,33 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python spin_eom/run_ccsd_t.py spin_eom/
 
 This writes `ccsd_t.txt` in the input's `output_dir`; pass `--output PATH` to choose a report location. The report records the RHF and CCSD energies, the perturbative triples correction and the CCSD(T) total energy. The six inputs in `spin_eom/inputs` reproduce the BH and CH+ geometries used in the repository's full-operator outputs. The (T) correction applies to the reference state; it does not provide a triples correction to EOM excitation energies.
 
+## EOM excited-state triples: EOM-CCSD(T)(a)*
+
+`run_eom_ccsdta_star.py` uses the separate CCpy package to calculate state-specific neutral-excitation triples corrections. This is **EOM-CCSD(T)(a)***, a specific approximation distinct from other EOM-CCSD(T) variants and from ground-state CCSD(T). The calculations saved with the BH and CH+ full-operator outputs used CCpy 0.0.5, revision `1acfa2c97b6947cd2ba4ed8880e4447a21a0b596`. Install CCpy and its compiled dependencies following its [installation instructions](https://github.com/piecuch-group/ccpy), then run for example:
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python spin_eom/run_eom_ccsdta_star.py \
+  spin_eom/inputs/bh_re.json --per-irrep 4 --output bh_eom_ccsdta_star.csv
+```
+
+The output CSV contains the multiplicity, point-group irrep, total and excitation energies, the state-dependent star correction, and spin and left/right eigenvalue diagnostics. Excitation energies use the CCSD(T)(a) parent reference printed in `hbar_reference_eh`, not the ordinary ground-state CCSD(T) energy. Singlet, triplet, and quintet roots are targeted separately; `s2` and `spin_residual` test the spin of the excitation vector relative to the closed-shell reference. Repeated eigenvectors are omitted; the printed count records how many were removed. `--per-irrep` requests a number of initial guesses per irrep and multiplicity, not a guarantee that all states are found. Left/right root convergence and the spin and spatial symmetry of each reported root are checked. The saved outputs include metadata files stating their coverage and any omitted duplicates; the omitted states were not recovered.
+
+To generate a plain-text table with the CCSD ground energy and the multiplicity, irrep, total energy, excitation energy and triples correction of each root:
+
+```bash
+python spin_eom/format_eom_ccsdta_star.py bh_eom_ccsdta_star.csv
+```
+
+The text file is written beside the CSV; use `--output PATH` to select a different location.
+
+To create a Table I-style BH or Table II-style CH+ comparison from an existing EOM-CCSD table and the corrected CSV in the same directory, run:
+
+```bash
+python spin_eom/make_eom_ccsdta_table.py 'outputs/BHre/BH Full operator/eomee_ccsd_table.txt'
+```
+
+The generated `eomee_ccsdta_star_table.txt` matches states by spin, symmetry, and proximity to the earlier EOM-CCSD root. These assignments are not verified by wavefunction overlaps.
+
 ## How spin is assigned
 
 The singlet and triplet EOM sectors are spin-adapted; their S² values are the values implied by the sector, and their spin-residual fields are blank. The spin-flip sector can contain both triplet and quintet components. For each spin-flip root, the code constructs the excitation state `R|reference>`, applies the spin-squared operator, and tests the spin eigenvalue and residual. For a restricted closed-shell reference, the CC cluster operator is spin scalar and commutes with S², so a spin-pure excitation state gives a spin-pure EOM state. S² = 2 identifies a triplet and S² = 6 identifies a quintet. A state failing the purity check is marked `unresolved`; its reported S² is a diagnostic of the excitation-state subspace, not necessarily the expectation value of the physical CC wavefunction.

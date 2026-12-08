@@ -1,0 +1,19 @@
+{
+  "method": "EE-EOM-CCSD(T)(a)*",
+  "software": "CCpy 0.0.5",
+  "ccpy_revision": "1acfa2c97b6947cd2ba4ed8880e4447a21a0b596",
+  "input": "spin_eom/inputs/ch_plus_2re.json",
+  "nroots_requested_per_irrep": 25,
+  "roots_reported_by_multiplicity": {
+    "1": 54,
+    "3": 52,
+    "5": 9
+  },
+  "duplicate_vectors_omitted": 2,
+  "completeness_note": "The full CISD guess space was requested; duplicate eigenvectors were omitted and missing roots were not recovered.",
+  "reference": "RHF; no frozen occupied orbitals; first 6 spatial orbitals retained",
+  "integrals": "CCpy native RHF with Cholesky decomposition threshold 1e-12",
+  "spin_assignment": "S^2 on excitation vector relative to closed-shell RHF, with residual <=1e-5",
+  "energy_definition": "excitation_ev is corrected excited-state energy minus CCSD(T)(a) parent ground energy; triples_correction_eh is the state-dependent star correction to the EOM-CCSD(T)(a) total",
+  "all_ccsd_right_and_left_roots_converged": true
+}

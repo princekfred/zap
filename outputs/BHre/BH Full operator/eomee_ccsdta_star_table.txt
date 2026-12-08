@@ -1,0 +1,19 @@
+BH 1.0 Rₑ EE-EOM-CCSD(T)(a)* excitations
+
+Excitation energies in eV at R = 1.0 Rₑ = 2.32890 bohr.
+CASCI values follow the existing Table I comparison; energies are in eV.
+States are matched to EOM-CCSD by spin, symmetry and uncorrected energy; no wavefunction-overlap check was performed.
+Root row numbers refer to data rows in eomee_ccsdta_star.csv.
+
+Geom.    State   CASCI (eV)   EE-EOM-CCSD(T)(a)* (eV)   EOM roots
+-------- -----   ----------   ------------------------   ---------
+1.0 Rₑ    ³Σ⁺          8.402                      8.412   triplet row 10 (A1)
+1.0 Rₑ    ¹Σ⁺          8.111                      8.151   singlet row 8 (A1)
+1.0 Rₑ    ⁵Σ⁻          8.161                      8.202   quintet row 9 (A2)
+1.0 Rₑ    ³Π           1.300                      1.304   triplet row 1 (B1), triplet row 2 (B2)
+1.0 Rₑ    ¹Π           3.376                      3.384   singlet row 3 (B1), singlet row 4 (B2)
+1.0 Rₑ    ¹Δ           6.957                      6.985   singlet row 6 (A1), singlet row 7 (A2)
+1.0 Rₑ    ³Δ          11.903                     11.934   triplet row 16 (A1), triplet row 17 (A2)
+
+CCSD ground-state energy: -25.138253851483 Eh.
+CCSD(T)(a) parent energy for excitation energies: -25.138318391600 Eh.

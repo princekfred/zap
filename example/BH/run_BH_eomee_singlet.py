@@ -1,9 +1,4 @@
 """Run PySCF singlet EE-EOM-CCSD for the BHre active space.
-
-The geometry, basis, and active-orbital count are read from the existing
-BHre full-operator fock.txt output. The conventional RCCSD reference is
-recomputed because the saved t1_t2.txt contains QSC-UCCSD parameters, not
-RCCSD cluster amplitudes.
 """
 
 import argparse
