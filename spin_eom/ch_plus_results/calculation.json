@@ -30,17 +30,17 @@
   "spin_diagnostics_note": "Singlet and triplet S2 values follow from their spin-adapted solver sectors; spin-flip S2 is tested on R|reference>. Degenerate same-irrep labels may refer to rotated combinations.",
   "sectors": {
     "singlet": {
-      "file": "eomee_ccsd_singlet.csv",
+      "file": "eomee_ccsd_singlet.txt",
       "roots": 25,
       "max_off_block_element": 0.0
     },
     "triplet": {
-      "file": "eomee_ccsd_triplet.csv",
+      "file": "eomee_ccsd_triplet.txt",
       "roots": 26,
       "max_off_block_element": 0.0
     },
     "spin_flip": {
-      "file": "eomee_ccsd_spin_flip.csv",
+      "file": "eomee_ccsd_spin_flip.txt",
       "roots": 26,
       "max_off_block_element": 0.0
     }

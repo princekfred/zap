@@ -5,7 +5,6 @@ Usage: python run.py input.json
 """
 
 import argparse
-import csv
 import json
 from pathlib import Path
 
@@ -102,7 +101,7 @@ def sector_roots(mycc, sector, group, orbital_ids, max_dimension):
             full = np.zeros(size, dtype=vectors.dtype)
             full[allowed[indexes]] = vectors[:, k]
             roots.append({"energy": float(value.real), "irrep": name,
-                          "vector": full, "residual": float(residuals[k])})
+                          "vector": full})
     roots.sort(key=lambda root: (root["energy"], root["irrep"]))
     return eom, roots, max_off_block
 
@@ -116,6 +115,45 @@ def selected_roots(roots, count, tolerance_ev):
     while end < len(roots) and (roots[end]["energy"] - cutoff) * HARTREE_TO_EV <= tolerance_ev:
         end += 1
     return roots[:end]
+
+
+def write_text_report(path, sector, roots, molecule, input_file, group, active_nmo,
+                      rhf_energy, ccsd_energy):
+    """Write a human-readable EOM-CCSD report."""
+    unit = molecule.get("unit", "Angstrom")
+    title = sector.replace("_", "-")
+    lines = [
+        f"PySCF {title} EE-EOM-CCSD",
+        f"Source setup: {input_file}",
+        f"Geometry ({unit}):",
+    ]
+    for symbol, coordinates in molecule["atoms"]:
+        lines.append(f"  {symbol:<3} " + "  ".join(f"{float(x):.10f}" for x in coordinates))
+    lines.extend([
+        f"Basis: {molecule['basis']}",
+        f"Active spatial orbitals: {active_nmo}",
+        f"RHF total energy: {rhf_energy:.12f} Eh",
+        f"CCSD total energy: {ccsd_energy:.12f} Eh",
+        "Irreps are assigned by diagonalizing point-group symmetry blocks.",
+    ])
+    if sector == "spin_flip":
+        lines.append("Spin-flip roots can include triplet and quintet states.")
+        lines.append("Degenerate states of the same irrep can be spin-resolved combinations.")
+    header = (f"Root  {group} irrep  Excitation energy (Eh)  "
+              "Excitation energy (eV)  Total energy (Eh)")
+    if sector == "spin_flip":
+        header += "  Spin        S^2"
+    lines.append(header)
+    for index, root in enumerate(roots, start=1):
+        energy = root["energy"]
+        line = (f"{index:4d}  {root['irrep']:<9}  {energy:22.12f}  "
+                f"{energy * HARTREE_TO_EV:22.9f}  {ccsd_energy + energy:17.12f}")
+        if sector == "spin_flip":
+            spin = root["spin"]
+            s2 = "unresolved" if spin["s2"] is None else f"{spin['s2']:.6f}"
+            line += f"  {spin['label']:<10}  {s2:>10}"
+        lines.append(line)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -172,8 +210,6 @@ def main():
                    "Degenerate same-irrep labels may refer to rotated combinations."
                ),
                "sectors": {}}
-    columns = ["root", "irrep", "excitation_energy_eh", "excitation_energy_ev",
-               "total_energy_eh", "multiplicity", "s2", "spin_label", "spin_residual", "eom_residual"]
     for sector in ("singlet", "triplet", "spin_flip"):
         eom, roots, off_block = sector_roots(mycc, sector, group, orbital_ids, max_dimension)
         if sector == "spin_flip":
@@ -186,26 +222,12 @@ def main():
             )
             if len(assignments) != len(roots):
                 raise RuntimeError("Spin analysis returned an incorrect number of roots")
-        else:
-            value, multiplicity = (0, 1) if sector == "singlet" else (2, 3)
-            assignments = [{"s2": value, "multiplicity": multiplicity,
-                            "label": sector, "residual": None} for _ in roots]
-        for root, assignment in zip(roots, assignments):
-            root["spin"] = assignment
+            for root, assignment in zip(roots, assignments):
+                root["spin"] = assignment
         report = selected_roots(roots, count, degeneracy_ev)
-        output = output_dir / f"eomee_ccsd_{sector}.csv"
-        with output.open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=columns)
-            writer.writeheader()
-            for index, root in enumerate(report, start=1):
-                energy, spin = root["energy"], root["spin"]
-                writer.writerow({"root": index, "irrep": root["irrep"],
-                    "excitation_energy_eh": f"{energy:.12f}",
-                    "excitation_energy_ev": f"{energy * HARTREE_TO_EV:.9f}",
-                    "total_energy_eh": f"{mycc.e_tot + energy:.12f}",
-                    "multiplicity": spin["multiplicity"], "s2": spin["s2"],
-                    "spin_label": spin["label"], "spin_residual": spin["residual"],
-                    "eom_residual": f'{root["residual"]:.3e}'})
+        output = output_dir / f"eomee_ccsd_{sector}.txt"
+        write_text_report(output, sector, report, molecule, args.input, group,
+                          active_nmo, mf.e_tot, mycc.e_tot)
         summary["sectors"][sector] = {"file": output.name, "roots": len(report),
                                       "max_off_block_element": off_block}
         print(f"Wrote {len(report)} {sector} roots to {output}")

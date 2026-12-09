@@ -30,7 +30,7 @@ Run this command from the repository root. The two sample inputs, `bh.json` and 
 
 `active_nmo` is the total number of retained spatial orbitals, including **all** occupied orbitals. Virtual orbitals after that index are frozen. Omit it to keep all orbitals. The code does not freeze core orbitals. The supported symmetry values are `C1`, `Ci`, `Cs`, `C2`, `C2v`, `C2h`, `D2`, and `D2h`. The geometry must be compatible with the specified group. `nroots` is the number requested in each sector; all partners at the energy cutoff are included, so a file can contain more rows. If a sector has fewer roots than requested, reduce `nroots`.
 
-Output paths are relative to the input file, unless `output_dir` is absolute. The program writes `eomee_ccsd_singlet.csv`, `eomee_ccsd_triplet.csv`, `eomee_ccsd_spin_flip.csv`, and `calculation.json` there. Rerunning with the same output directory replaces those files. Each CSV contains energy in Hartree and eV, total energy, C2v or other point-group irrep, multiplicity, and spin and EOM residuals. Total energy is CCSD reference energy plus excitation energy; the ground state is not included among the EOM roots.
+Output paths are relative to the input file, unless `output_dir` is absolute. The program writes `eomee_ccsd_singlet.txt`, `eomee_ccsd_triplet.txt`, `eomee_ccsd_spin_flip.txt`, and `calculation.json`. Rerunning with the same output directory replaces those files. The text reports include the geometry, RHF and CCSD reference energies, irreps, excitation energies, and total energies; the spin-flip report also shows the spin assignment and S². Total energy is CCSD reference energy plus excitation energy; the ground state is not included among the EOM roots.
 
 ## Reference-state CCSD(T)
 
